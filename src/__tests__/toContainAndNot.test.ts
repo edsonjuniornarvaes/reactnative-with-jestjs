@@ -6,6 +6,6 @@ describe("Checking items of array", ()=> {
   })
 
   test("should check if the array does not contain the user Narvaes", ()=> {
-    expect(Names2).not.toContain("Narvaes")
+    expect(Names2.getNames()).not.toContain("Narvaes")
   })
 })
