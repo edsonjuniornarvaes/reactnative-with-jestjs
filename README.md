@@ -1,79 +1,64 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native + Jest (`reactnative-with-jestjs`)
 
-# Getting Started
+Projeto de estudo de testes unitários com Jest em um app React Native
+(bare, sem Expo): classes TypeScript simples em `src/class` e uma suíte por
+matcher do Jest em `src/__tests__` (`toBe`, `toEqual`, `toContain`,
+`toThrow`, `arrayContaining`, etc.). O app em si é o template mínimo
+(`App.tsx` com um texto) — o foco são os testes.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+## Stack
 
-## Step 1: Start the Metro Server
+- React Native 0.89 / React 19 / TypeScript 5.9
+- Jest 30 (`@react-native/jest-preset`, `babel-jest`)
+- Babel (`@react-native/babel-preset`), Metro (`@react-native/metro-config`)
+- ESLint 8 (`@react-native/eslint-config`), Prettier 3
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+## Como rodar
 
-To start Metro, run the following command from the _root_ of your React Native project:
-
-```bash
-# using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Start your Application
-
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
+Pré-requisitos: Node.js atual (validado com Node 24). Para rodar o app no
+aparelho/emulador é preciso o ambiente nativo React Native
+(Android Studio/JDK ou Xcode/CocoaPods).
 
 ```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
+npm install
+npm test           # suíte Jest (13 arquivos, 25 testes)
+npm start          # Metro bundler
+npm run android    # ou: npm run ios
 ```
 
-### For iOS
+## Scripts
 
-```bash
-# using npm
-npm run ios
+| Script | O que faz |
+| --- | --- |
+| `npm test` | Jest (`src/__tests__`) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm start` | Metro bundler |
+| `npm run android` / `ios` | Build + run nativo |
+| `npm run lint` | ESLint |
 
-# OR using Yarn
-yarn ios
+## Estrutura
+
+```
+App.tsx / index.js       # app mínimo (template RN)
+src/
+  class/                 # Division, MathOperations, GradeChecker, Names,
+                         # Person/PersonFactory/PersonId, Product
+  __tests__/             # 13 suítes, uma por matcher do Jest
+android/ ios/            # projetos nativos (template da época do RN 0.73)
+jest.config.js           # preset @react-native/jest-preset, roots em src
+babel.config.js / metro.config.js / tsconfig.json
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+## Status
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Projeto de estudo, atualizado em 2026-12-21 no lado JS/TS:
+RN 0.73 → 0.89, React 18 → 19, Jest 29 → 30 (preset novo
+`@react-native/jest-preset`), TypeScript 5.0 → 5.9, Prettier 2 → 3;
+`react-test-renderer` removido (não era usado). Um teste que assertava
+sobre a classe em vez do array (`toContainAndNot`) foi corrigido.
+Validado com `npm test` (25/25) e `npm run typecheck`.
+**Atenção:** as pastas nativas `android/` e `ios/` continuam as do
+template RN 0.73 e não foram regeneradas/validadas (sem JDK/Xcode no
+ambiente de atualização) — para rodar o app, regenere o projeto nativo
+com o template do RN 0.89 ou use o Upgrade Helper do React Native.
+Lockfile: `package-lock.json` (npm); `yarn.lock` legado removido.
